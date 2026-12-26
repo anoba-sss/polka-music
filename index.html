@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полка: поиск и плеер музыки</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Полка</h1>
+  <nav>
+    <button data-tab="search" class="on">Поиск</button>
+    <button data-tab="fav">Избранное</button>
+    <button data-tab="mine">Мои файлы</button>
+    <button data-tab="link">По ссылке</button>
+  </nav>
+</header>
+<main>
+  <form id="searchForm">
+    <input id="q" type="search" placeholder="Название, исполнитель или жанр" aria-label="Поиск" autocomplete="off">
+    <button>Найти</button>
+  </form>
+  <form id="linkForm" hidden>
+    <input id="url" type="url" placeholder="Ссылка из Spotify или YouTube Music" aria-label="Ссылка" required>
+    <button>Открыть</button>
+  </form>
+  <label id="fileBox" class="file" hidden>Добавить аудиофайлы с устройства
+    <input id="files" type="file" accept="audio/*" multiple>
+  </label>
+  <p id="status" role="status"></p>
+  <div id="embed"></div>
+  <ul id="list"></ul>
+  <button id="more" hidden>Показать ещё</button>
+</main>
+<footer id="player">
+  <div id="now">Ничего не играет</div>
+  <div class="controls">
+    <button id="prev">Назад</button>
+    <button id="play">Играть</button>
+    <button id="next">Вперёд</button>
+    <button id="shuffle" aria-pressed="false">Вперемешку</button>
+    <button id="repeat" aria-pressed="false">Повтор</button>
+  </div>
+  <div class="bar">
+    <span id="cur">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка">
+    <span id="dur">0:00</span>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Громкость">
+  </div>
+</footer>
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
